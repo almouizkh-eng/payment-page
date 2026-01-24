@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>بيانات السداد البنكي</title>
+
+<style>
+body {
+    font-family: Arial, Tahoma;
+    direction: rtl;
+    line-height: 1.9;
+    margin: 40px;
+    background-color: #f9f9f9;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+h3 {
+    margin-top: 25px;
+    color: #333;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.bank-details {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #fafafa;
+}
+</style>
+
+<script>
+function showBank(bankId) {
+    const banks = document.getElementsByClassName("bank-details");
+    for (let i = 0; i < banks.length; i++) {
+        banks[i].style.display = "none";
+    }
+    if (bankId) {
+        document.getElementById(bankId).style.display = "block";
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>مرحبًا بكم</h2>
+<p style="text-align:center;">
+شركة مصنع سلطان صالح أبو هلال للرخام والحجر
+</p>
+
+<p>
+يرجى اختيار البنك الذي تود السداد عبره، وستظهر لكم بيانات التحويل البنكي كاملة.
+</p>
+
+<select onchange="showBank(this.value)">
+    <option value="">-- اختر البنك --</option>
+    <option value="rajhi">بنك الراجحي</option>
+    <option value="ahli">البنك الأهلي السعودي</option>
+    <option value="alinma">بنك الإنماء</option>
+</select>
+
+<!-- بنك الراجحي -->
+<div id="rajhi" class="bank-details">
+    <h3>بنك الراجحي</h3>
+    <p>اسم الحساب: ————————</p>
+    <p>رقم الحساب: ————————</p>
+    <p>رقم الآيبان (IBAN): ————————</p>
+    <p>رمز السويفت (SWIFT): ————————</p>
+</div>
+
+<!-- البنك الأهلي -->
+<div id="ahli" class="bank-details">
+    <h3>البنك الأهلي السعودي</h3>
+    <p>اسم الحساب: ————————</p>
+    <p>رقم الحساب: ————————</p>
+    <p>رقم الآيبان (IBAN): ————————</p>
+    <p>رمز السويفت (SWIFT): ————————</p>
+</div>
+
+<!-- بنك الإنماء -->
+<div id="alinma" class="bank-details">
+    <h3>بنك الإنماء</h3>
+    <p>اسم الحساب: ————————</p>
+    <p>رقم الحساب: ————————</p>
+    <p>رقم الآيبان (IBAN): ————————</p>
+    <p>رمز السويفت (SWIFT): ————————</p>
+</div>
+
+</div>
+
+</body>
+</html>
