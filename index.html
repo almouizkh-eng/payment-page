@@ -6,111 +6,185 @@
 
 <style>
 body {
-    font-family: Arial, Tahoma;
+    font-family: "Sakkal Majalla", Arial, sans-serif;
     direction: rtl;
-    line-height: 1.9;
-    margin: 40px;
-    background-color: #f9f9f9;
+    background-color: #f0f0f0;
+    padding: 30px;
+    font-size: 22px;
 }
 
 .container {
-    max-width: 700px;
-    margin: auto;
     background: #ffffff;
+    max-width: 800px;
+    margin: auto;
     padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
 }
 
 h2 {
     text-align: center;
+    font-size: 34px;
     margin-bottom: 10px;
 }
 
-h3 {
-    margin-top: 25px;
-    color: #333;
+.subtitle {
+    text-align: center;
+    color: #555;
 }
 
 select {
     width: 100%;
-    padding: 10px;
-    font-size: 16px;
-    margin-top: 15px;
+    padding: 14px;
+    font-size: 22px;
+    margin: 25px 0;
 }
 
 .bank-details {
     display: none;
-    margin-top: 20px;
-    padding: 15px;
-    border: 1px solid #ddd;
+    border-top: 3px solid #ddd;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.bank-details h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.bank-details p {
+    margin: 6px 0;
+}
+
+.buttons {
+    margin-top: 15px;
+}
+
+button {
+    padding: 10px 18px;
+    font-size: 20px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
     border-radius: 6px;
-    background-color: #fafafa;
+    background-color: #2c7be5;
+    color: #fff;
+}
+
+button:hover {
+    background-color: #1a5fb4;
+}
+
+.bank-details img {
+    display: block;
+    margin: 25px auto 10px;
+    max-width: 350px; /* 🔥 تكبير الصورة */
+}
+
+.notice {
+    background: #f9f9f9;
+    border-right: 5px solid #c00;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 18px;
+    color: #666;
+    text-align: center;
 }
 </style>
-
-<script>
-function showBank(bankId) {
-    const banks = document.getElementsByClassName("bank-details");
-    for (let i = 0; i < banks.length; i++) {
-        banks[i].style.display = "none";
-    }
-    if (bankId) {
-        document.getElementById(bankId).style.display = "block";
-    }
-}
-</script>
-
 </head>
 
 <body>
 
 <div class="container">
+    <h2>شركة مصنع سلطان صالح أبو هلال<br>للرخام والحجر</h2>
+    <p class="subtitle">يرجى اختيار البنك لعرض بيانات السداد البنكي</p>
 
-<h2>مرحبًا بكم</h2>
-<p style="text-align:center;">
-شركة مصنع سلطان صالح أبو هلال للرخام والحجر
-</p>
+    <select onchange="showBank(this.value)">
+        <option value="">-- اختر البنك --</option>
+        <option value="rajhi">بنك الراجحي</option>
+        <option value="ahli">البنك الأهلي السعودي</option>
+        <option value="alinma">بنك الإنماء</option>
+    </select>
 
-<p>
-يرجى اختيار البنك الذي تود السداد عبره، وستظهر لكم بيانات التحويل البنكي كاملة.
-</p>
+    <!-- بنك الراجحي -->
+    <div id="rajhi" class="bank-details">
+        <h3>بنك الراجحي</h3>
+        <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر</p>
+        <p>رقم الحساب: <span id="rajhiAcc">609608015558880</span></p>
+        <p>رقم الآيبان (IBAN): <span id="rajhiIban">SA1480000609608015558880</span></p>
+        <p>رمز السويفت (SWIFT): RJHISARI</p>
 
-<select onchange="showBank(this.value)">
-    <option value="">-- اختر البنك --</option>
-    <option value="rajhi">بنك الراجحي</option>
-    <option value="ahli">البنك الأهلي السعودي</option>
-    <option value="alinma">بنك الإنماء</option>
-</select>
+        <div class="buttons">
+            <button onclick="copyText('rajhiAcc')">نسخ رقم الحساب</button>
+            <button onclick="copyText('rajhiIban')">نسخ الآيبان</button>
+        </div>
 
-<!-- بنك الراجحي -->
-<div id="rajhi" class="bank-details">
-    <h3>بنك الراجحي</h3>
-    <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر</p>
-    <p>رقم الحساب:609608015558880</p>
-    <p>رقم الآيبان (IBAN): SA1480000609608015558880</p>
-    <p>رمز السويفت (SWIFT): RJHISARI</p>
+        <img src="rajhi.png" alt="بنك الراجحي">
+    </div>
+
+    <!-- البنك الأهلي -->
+    <div id="ahli" class="bank-details">
+        <h3>البنك الأهلي السعودي</h3>
+        <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر</p>
+        <p>رقم الحساب: <span id="ahliAcc">23200000336707</span></p>
+        <p>رقم الآيبان (IBAN): <span id="ahliIban">SA891000002320000336707</span></p>
+        <p>رمز السويفت (SWIFT): NCBKSAJE</p>
+
+        <div class="buttons">
+            <button onclick="copyText('ahliAcc')">نسخ رقم الحساب</button>
+            <button onclick="copyText('ahliIban')">نسخ الآيبان</button>
+        </div>
+
+        <img src="ahli.png" alt="البنك الأهلي السعودي">
+    </div>
+
+    <!-- بنك الإنماء -->
+    <div id="alinma" class="bank-details">
+        <h3>بنك الإنماء</h3>
+        <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر</p>
+        <p>رقم الحساب: <span id="alinmaAcc">68203858866000</span></p>
+        <p>رقم الآيبان (IBAN): <span id="alinmaIban">SA8305000068203858866000</span></p>
+        <p>رمز السويفت (SWIFT): INMASARI</p>
+
+        <div class="buttons">
+            <button onclick="copyText('alinmaAcc')">نسخ رقم الحساب</button>
+            <button onclick="copyText('alinmaIban')">نسخ الآيبان</button>
+        </div>
+
+        <img src="alinma.png" alt="بنك الإنماء">
+    </div>
+
+    <div class="notice">
+        ⚠️ تنبيه: لا تتحمل الشركة أي مسؤولية عن أي تحويل يتم إلى حساب غير مذكور في هذه الصفحة.
+        يعتبر التحويل البنكي موافقة نهائية على الشروط والأحكام المعتمدة لدى الشركة.
+    </div>
+
+    <div class="footer">
+        جميع الحقوق محفوظة © شركة مصنع سلطان صالح أبو هلال للرخام والحجر
+    </div>
 </div>
 
-<!-- البنك الأهلي -->
-<div id="ahli" class="bank-details">
-    <h3>البنك الأهلي السعودي</h3>
-    <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر </p>
-    <p>رقم الحساب:23200000336707 </p>
-    <p>رقم الآيبان (IBAN): SA89-1000-0023-2000-0033-6707</p>
-    <p>رمز السويفت (SWIFT): NCBKSAJE</p>
-</div>
+<script>
+function showBank(bank) {
+    document.querySelectorAll('.bank-details').forEach(div => {
+        div.style.display = 'none';
+    });
+    if (bank) {
+        document.getElementById(bank).style.display = 'block';
+    }
+}
 
-<!-- بنك الإنماء -->
-<div id="alinma" class="bank-details">
-    <h3>بنك الإنماء</h3>
-    <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر</p>
-    <p>رقم الحساب:68203858866000</p>
-    <p>رقم الآيبان (IBAN): SA83-050-000-6820-385-886-6000</p>
-    <p>رمز السويفت (SWIFT):  INMASARI</p>
-</div>
-
-</div>
+function copyText(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    alert("تم النسخ بنجاح");
+}
+</script>
 
 </body>
 </html>
