@@ -1,190 +1,582 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<title>بيانات السداد البنكي</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12372a">
+    <title>بيانات السداد البنكي | مصنع سلطان أبو هلال</title>
+    <style>
+        :root {
+            --green-950: #0d2d22;
+            --green-800: #12372a;
+            --green-700: #1d5944;
+            --green-100: #eaf3ef;
+            --gold: #c7a55a;
+            --ink: #17201d;
+            --muted: #66736e;
+            --line: #dde6e1;
+            --surface: #ffffff;
+            --background: #f3f6f4;
+            --danger: #9c3e35;
+        }
 
-<style>
-body {
-    font-family: "Sakkal Majalla", Arial, sans-serif;
-    direction: rtl;
-    background-color: #f0f0f0;
-    padding: 30px;
-    font-size: 22px;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-.container {
-    background: #ffffff;
-    max-width: 800px;
-    margin: auto;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.15);
-}
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Tahoma, Arial, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 15% 10%, rgba(199, 165, 90, 0.10), transparent 24rem),
+                linear-gradient(145deg, #eef4f1 0%, var(--background) 55%, #edf1ef 100%);
+            direction: rtl;
+        }
 
-h2 {
-    text-align: center;
-    font-size: 34px;
-    margin-bottom: 10px;
-}
+        .page {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 40px 20px;
+        }
 
-.subtitle {
-    text-align: center;
-    color: #555;
-}
+        .payment-card {
+            width: min(860px, 100%);
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid rgba(18, 55, 42, 0.08);
+            border-radius: 24px;
+            box-shadow: 0 24px 70px rgba(13, 45, 34, 0.13);
+        }
 
-select {
-    width: 100%;
-    padding: 14px;
-    font-size: 22px;
-    margin: 25px 0;
-}
+        .card-header {
+            position: relative;
+            padding: 38px 44px 32px;
+            color: #fff;
+            background: linear-gradient(125deg, var(--green-950), var(--green-700));
+        }
 
-.bank-details {
-    display: none;
-    border-top: 3px solid #ddd;
-    margin-top: 25px;
-    padding-top: 20px;
-}
+        .card-header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.13;
+            background-image:
+                linear-gradient(30deg, transparent 48%, #fff 49%, #fff 51%, transparent 52%);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
 
-.bank-details h3 {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
+        .brand {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
 
-.bank-details p {
-    margin: 6px 0;
-}
+        .brand-mark {
+            width: 58px;
+            height: 58px;
+            flex: 0 0 58px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 17px;
+            background: #fff;
+        }
 
-.buttons {
-    margin-top: 15px;
-}
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
 
-button {
-    padding: 10px 18px;
-    font-size: 20px;
-    margin: 5px;
-    cursor: pointer;
-    border: none;
-    border-radius: 6px;
-    background-color: #2c7be5;
-    color: #fff;
-}
+        h1 {
+            margin: 0;
+            max-width: 580px;
+            font-size: clamp(24px, 4vw, 34px);
+            line-height: 1.45;
+            letter-spacing: -0.5px;
+        }
 
-button:hover {
-    background-color: #1a5fb4;
-}
+        .subtitle {
+            position: relative;
+            z-index: 1;
+            margin: 14px 74px 0 0;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 16px;
+        }
 
-.bank-details img {
-    display: block;
-    margin: 25px auto 10px;
-    max-width: 350px; /* 🔥 تكبير الصورة */
-}
+        .card-body {
+            padding: 32px 44px 40px;
+        }
 
-.notice {
-    background: #f9f9f9;
-    border-right: 5px solid #c00;
-    padding: 15px;
-    margin-top: 30px;
-    font-size: 20px;
-}
+        .section-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--green-800);
+            font-size: 15px;
+            font-weight: 700;
+        }
 
-.footer {
-    margin-top: 25px;
-    font-size: 18px;
-    color: #666;
-    text-align: center;
-}
-</style>
+        .bank-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .bank-tab {
+            min-height: 58px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .bank-tab:hover {
+            border-color: #91aa9f;
+            background: #f8fbf9;
+            transform: translateY(-1px);
+        }
+
+        .bank-tab.active {
+            border-color: var(--green-700);
+            background: var(--green-100);
+            color: var(--green-950);
+            box-shadow: inset 0 -3px 0 var(--green-700);
+        }
+
+        .bank-details {
+            display: none;
+            animation: reveal 0.28s ease;
+        }
+
+        .bank-details.active {
+            display: block;
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .details-panel {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+        }
+
+        .details-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--line);
+            background: #fafcfb;
+        }
+
+        .bank-badge {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--green-800);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .details-heading h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 150px 1fr auto;
+            align-items: center;
+            gap: 12px;
+            min-height: 64px;
+            padding: 10px 20px;
+            border-bottom: 1px solid #edf1ef;
+        }
+
+        .detail-row:last-child {
+            border-bottom: 0;
+        }
+
+        .detail-label {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .detail-value {
+            min-width: 0;
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            direction: ltr;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .copy-button {
+            min-width: 82px;
+            height: 38px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fff;
+            color: var(--green-800);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+        .copy-button:hover {
+            border-color: var(--green-700);
+            background: var(--green-100);
+        }
+
+        .copy-button.copied {
+            border-color: var(--green-700);
+            background: var(--green-700);
+            color: #fff;
+        }
+
+        .receipt {
+            display: flex;
+            justify-content: center;
+            margin-top: 18px;
+        }
+
+        .receipt img {
+            display: block;
+            max-width: 440px;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        .notice {
+            display: grid;
+            grid-template-columns: 38px 1fr;
+            gap: 12px;
+            align-items: start;
+            margin-top: 24px;
+            padding: 16px 18px;
+            border: 1px solid #edddd8;
+            border-radius: 12px;
+            background: #fff8f6;
+            color: #70382f;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .notice-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--danger);
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .footer {
+            margin-top: 24px;
+            color: #8a9691;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .empty-message {
+            display: none;
+            margin: 16px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            .page {
+                display: block;
+                padding: 0;
+            }
+
+            .payment-card {
+                min-height: 100vh;
+                border: 0;
+                border-radius: 0;
+            }
+
+            .card-header {
+                padding: 28px 20px 24px;
+            }
+
+            .brand-mark {
+                width: 50px;
+                height: 50px;
+                flex-basis: 50px;
+                border-radius: 14px;
+            }
+
+            .subtitle {
+                margin-right: 66px;
+            }
+
+            .card-body {
+                padding: 24px 20px 30px;
+            }
+
+            .bank-tabs {
+                grid-template-columns: 1fr;
+            }
+
+            .bank-tab {
+                min-height: 52px;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr auto;
+                gap: 8px;
+                padding: 12px 14px;
+            }
+
+            .detail-label {
+                grid-column: 1 / -1;
+            }
+
+            .detail-value {
+                font-size: 14px;
+            }
+
+            .copy-button {
+                min-width: 70px;
+                height: 36px;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .page {
+                display: block;
+                padding: 0;
+            }
+
+            .payment-card {
+                max-width: none;
+                box-shadow: none;
+            }
+
+            .bank-tabs,
+            .copy-button {
+                display: none;
+            }
+
+            .bank-details {
+                display: block;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
 </head>
-
 <body>
+    <main class="page">
+        <article class="payment-card" aria-labelledby="page-title">
+            <header class="card-header">
+                <div class="brand">
+                    <div class="brand-mark" aria-label="شعار مصنع سلطان أبو هلال">
+                        <img src="logo.png" alt="شعار مصنع سلطان أبو هلال">
+                    </div>
+                    <h1 id="page-title">شركة مصنع سلطان صالح أبو هلال للرخام والحجر</h1>
+                </div>
+                <p class="subtitle">بيانات السداد البنكي المعتمدة</p>
+            </header>
 
-<div class="container">
-    <h2>شركة مصنع سلطان صالح أبو هلال<br>للرخام والحجر</h2>
-    <p class="subtitle">يرجى اختيار البنك لعرض بيانات السداد البنكي</p>
+            <div class="card-body">
+                <span class="section-label" id="bank-label">اختر البنك</span>
+                <div class="bank-tabs" role="tablist" aria-labelledby="bank-label">
+                    <button class="bank-tab active" type="button" role="tab" aria-selected="true" aria-controls="rajhi" onclick="showBank('rajhi', this)">بنك الراجحي</button>
+                    <button class="bank-tab" type="button" role="tab" aria-selected="false" aria-controls="ahli" onclick="showBank('ahli', this)">البنك الأهلي السعودي</button>
+                    <button class="bank-tab" type="button" role="tab" aria-selected="false" aria-controls="alinma" onclick="showBank('alinma', this)">بنك الإنماء</button>
+                </div>
 
-    <select onchange="showBank(this.value)">
-        <option value="">-- اختر البنك --</option>
-        <option value="rajhi">بنك الراجحي</option>
-        <option value="ahli">البنك الأهلي السعودي</option>
-        <option value="alinma">بنك الإنماء</option>
-    </select>
+                <section id="rajhi" class="bank-details active" role="tabpanel">
+                    <div class="details-panel">
+                        <div class="details-heading">
+                            <div class="bank-badge">R</div>
+                            <h2>بنك الراجحي</h2>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">اسم الحساب</span>
+                            <span class="detail-value">شركة مصنع سلطان صالح ابو هلال للرخام والحجر</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'rajhiName')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رقم الحساب</span>
+                            <span class="detail-value" id="rajhiAcc">609608015558880</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'rajhiAcc')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رقم الآيبان</span>
+                            <span class="detail-value" id="rajhiIban">SA1480000609608015558880</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'rajhiIban')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رمز السويفت</span>
+                            <span class="detail-value">RJHISARI</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'rajhiSwift')">نسخ</button>
+                        </div>
+                        <span id="rajhiName" hidden>شركة مصنع سلطان صالح ابو هلال للرخام والحجر</span>
+                        <span id="rajhiSwift" hidden>RJHISARI</span>
+                    </div>
+                    <div class="receipt">
+                        <img src="rajhi.png" alt="بيانات حساب بنك الراجحي" onerror="this.parentElement.style.display='none'">
+                    </div>
+                </section>
 
-    <!-- بنك الراجحي -->
-    <div id="rajhi" class="bank-details">
-        <h3>بنك الراجحي</h3>
-        <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر</p>
-        <p>رقم الحساب: <span id="rajhiAcc">609608015558880</span></p>
-        <p>رقم الآيبان (IBAN): <span id="rajhiIban">SA1480000609608015558880</span></p>
-        <p>رمز السويفت (SWIFT): RJHISARI</p>
+                <section id="ahli" class="bank-details" role="tabpanel" hidden>
+                    <div class="details-panel">
+                        <div class="details-heading">
+                            <div class="bank-badge">SNB</div>
+                            <h2>البنك الأهلي السعودي</h2>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">اسم الحساب</span>
+                            <span class="detail-value">شركة مصنع سلطان صالح ابو هلال للرخام والحجر</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'ahliName')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رقم الحساب</span>
+                            <span class="detail-value" id="ahliAcc">23200000336707</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'ahliAcc')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رقم الآيبان</span>
+                            <span class="detail-value" id="ahliIban">SA891000002320000336707</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'ahliIban')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رمز السويفت</span>
+                            <span class="detail-value">NCBKSAJE</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'ahliSwift')">نسخ</button>
+                        </div>
+                        <span id="ahliName" hidden>شركة مصنع سلطان صالح ابو هلال للرخام والحجر</span>
+                        <span id="ahliSwift" hidden>NCBKSAJE</span>
+                    </div>
+                    <div class="receipt">
+                        <img src="ahli.png" alt="بيانات حساب البنك الأهلي السعودي" onerror="this.parentElement.style.display='none'">
+                    </div>
+                </section>
 
-        <div class="buttons">
-            <button onclick="copyText('rajhiAcc')">نسخ رقم الحساب</button>
-            <button onclick="copyText('rajhiIban')">نسخ الآيبان</button>
-        </div>
+                <section id="alinma" class="bank-details" role="tabpanel" hidden>
+                    <div class="details-panel">
+                        <div class="details-heading">
+                            <div class="bank-badge">إنماء</div>
+                            <h2>بنك الإنماء</h2>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">اسم الحساب</span>
+                            <span class="detail-value">شركة مصنع سلطان صالح ابو هلال للرخام والحجر</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'alinmaName')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رقم الحساب</span>
+                            <span class="detail-value" id="alinmaAcc">68203858866000</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'alinmaAcc')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رقم الآيبان</span>
+                            <span class="detail-value" id="alinmaIban">SA8305000068203858866000</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'alinmaIban')">نسخ</button>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">رمز السويفت</span>
+                            <span class="detail-value">INMASARI</span>
+                            <button class="copy-button" type="button" onclick="copyText(this, 'alinmaSwift')">نسخ</button>
+                        </div>
+                        <span id="alinmaName" hidden>شركة مصنع سلطان صالح ابو هلال للرخام والحجر</span>
+                        <span id="alinmaSwift" hidden>INMASARI</span>
+                    </div>
+                    <p class="empty-message" id="alinmaMessage">صورة خطابات البنك غير متوفرة حالياً.</p>
+                </section>
 
-        <img src="rajhi.png" alt="بنك الراجحي">
-    </div>
+                <div class="notice" role="alert">
+                    <span class="notice-icon" aria-hidden="true">!</span>
+                    <span>تنبيه: لا تتحمل الشركة مسؤولية أي تحويل يتم إلى حساب غير مذكور في هذه الصفحة. يعتبر التحويل البنكي موافقة نهائية على الشروط والأحكام المعتمدة لدى الشركة.</span>
+                </div>
 
-    <!-- البنك الأهلي -->
-    <div id="ahli" class="bank-details">
-        <h3>البنك الأهلي السعودي</h3>
-        <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر</p>
-        <p>رقم الحساب: <span id="ahliAcc">23200000336707</span></p>
-        <p>رقم الآيبان (IBAN): <span id="ahliIban">SA891000002320000336707</span></p>
-        <p>رمز السويفت (SWIFT): NCBKSAJE</p>
+                <footer class="footer">
+                    جميع الحقوق محفوظة © شركة مصنع سلطان صالح أبو هلال للرخام والحجر
+                </footer>
+            </div>
+        </article>
+    </main>
 
-        <div class="buttons">
-            <button onclick="copyText('ahliAcc')">نسخ رقم الحساب</button>
-            <button onclick="copyText('ahliIban')">نسخ الآيبان</button>
-        </div>
+    <script>
+        function showBank(bankId, selectedTab) {
+            document.querySelectorAll('.bank-details').forEach(function (panel) {
+                panel.classList.remove('active');
+                panel.hidden = true;
+            });
 
-        <img src="ahli.png" alt="البنك الأهلي السعودي">
-    </div>
+            document.querySelectorAll('.bank-tab').forEach(function (tab) {
+                tab.classList.remove('active');
+                tab.setAttribute('aria-selected', 'false');
+            });
 
-    <!-- بنك الإنماء -->
-    <div id="alinma" class="bank-details">
-        <h3>بنك الإنماء</h3>
-        <p>اسم الحساب: شركة مصنع سلطان صالح ابو هلال للرخام والحجر</p>
-        <p>رقم الحساب: <span id="alinmaAcc">68203858866000</span></p>
-        <p>رقم الآيبان (IBAN): <span id="alinmaIban">SA8305000068203858866000</span></p>
-        <p>رمز السويفت (SWIFT): INMASARI</p>
+            var panel = document.getElementById(bankId);
+            panel.hidden = false;
+            panel.classList.add('active');
+            selectedTab.classList.add('active');
+            selectedTab.setAttribute('aria-selected', 'true');
+        }
 
-        <div class="buttons">
-            <button onclick="copyText('alinmaAcc')">نسخ رقم الحساب</button>
-            <button onclick="copyText('alinmaIban')">نسخ الآيبان</button>
-        </div>
+        async function copyText(button, id) {
+            var source = document.getElementById(id);
+            if (!source) return;
 
-        <img src="alinma.png" alt="بنك الإنماء">
-    </div>
+            var text = source.innerText.trim();
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (error) {
+                var textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                textarea.remove();
+            }
 
-    <div class="notice">
-        ⚠️ تنبيه: لا تتحمل الشركة أي مسؤولية عن أي تحويل يتم إلى حساب غير مذكور في هذه الصفحة.
-        يعتبر التحويل البنكي موافقة نهائية على الشروط والأحكام المعتمدة لدى الشركة.
-    </div>
-
-    <div class="footer">
-        جميع الحقوق محفوظة © شركة مصنع سلطان صالح أبو هلال للرخام والحجر
-    </div>
-</div>
-
-<script>
-function showBank(bank) {
-    document.querySelectorAll('.bank-details').forEach(div => {
-        div.style.display = 'none';
-    });
-    if (bank) {
-        document.getElementById(bank).style.display = 'block';
-    }
-}
-
-function copyText(id) {
-    const text = document.getElementById(id).innerText;
-    navigator.clipboard.writeText(text);
-    alert("تم النسخ بنجاح");
-}
-</script>
-
+            var originalText = button.innerText;
+            button.innerText = 'تم النسخ';
+            button.classList.add('copied');
+            setTimeout(function () {
+                button.innerText = originalText;
+                button.classList.remove('copied');
+            }, 1600);
+        }
+    </script>
 </body>
 </html>
