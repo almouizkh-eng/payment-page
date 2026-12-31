@@ -157,6 +157,24 @@
             box-shadow: inset 0 -3px 0 var(--green-700);
         }
 
+        .payment-warning {
+            margin-bottom: 18px;
+            padding: 15px 18px;
+            border: 2px solid #b42318;
+            border-radius: 12px;
+            background: #fff8f7;
+            color: #702018;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .payment-warning strong {
+            display: block;
+            margin-bottom: 3px;
+            color: #a11d16;
+            font-size: 15px;
+        }
+
         .bank-details {
             display: none;
             animation: reveal 0.28s ease;
@@ -419,6 +437,11 @@
                     <button class="bank-tab" type="button" role="tab" aria-selected="false" aria-controls="ahli" onclick="showBank('ahli', this)">البنك الأهلي السعودي</button>
                     <button class="bank-tab" type="button" role="tab" aria-selected="false" aria-controls="alinma" onclick="showBank('alinma', this)">بنك الإنماء</button>
                 </div>
+
+                <aside class="payment-warning" role="note">
+                    <strong>تنبيه هام قبل السداد</strong>
+                    يجب التأكد من مطابقة اسم المستفيد ورقم الآيبان مع خطاب الآيبان البنكي المختوم قبل السداد. ولا يُعتمد أي تغيير في الحسابات البنكية إلا بموجب تأكيد هاتفي من ممثل الشركة على الرقم 0138302022.
+                </aside>
 
                 <section id="rajhi" class="bank-details active" role="tabpanel">
                     <div class="details-panel">
